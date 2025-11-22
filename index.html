@@ -1,0 +1,544 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADI Interventiva - Versão Didática</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a3d7c 0%, #2c5aa0 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding-bottom: 80px; /* Espaço para o contador */
+        }
+        
+        .slides-container {
+            width: 100vw;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .slide {
+            width: 100%;
+            min-height: 100vh;
+            padding: 60px 50px 100px 50px; /* Mais espaço na parte inferior */
+            display: none;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            background: white;
+            position: absolute;
+            top: 0;
+            left: 0;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+        }
+        
+        .slide.active {
+            display: flex;
+        }
+        
+        .slide-title {
+            font-size: 2.5rem;
+            color: #1a3d7c;
+            margin-bottom: 30px;
+            border-bottom: 4px solid #d4af37;
+            padding-bottom: 15px;
+            width: 100%;
+            font-weight: bold;
+        }
+        
+        .slide-subtitle {
+            font-size: 1.6rem;
+            color: #2c5aa0;
+            margin: 25px 0 15px 0;
+            border-left: 5px solid #d4af37;
+            padding-left: 15px;
+            width: 100%;
+        }
+        
+        .slide-content {
+            font-size: 1.3rem;
+            width: 100%;
+            max-width: 1000px;
+        }
+        
+        .slide-content ul {
+            margin-left: 25px;
+            margin-top: 15px;
+        }
+        
+        .slide-content li {
+            margin-bottom: 12px;
+            text-align: left;
+            padding-left: 10px;
+        }
+        
+        .highlight {
+            background-color: #e6f2ff;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-weight: bold;
+            border-left: 3px solid #1a3d7c;
+            display: inline-block;
+            margin: 5px 0;
+        }
+        
+        .explanation-box {
+            background: #f8f9fa;
+            border: 2px solid #d4af37;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .explanation-title {
+            color: #1a3d7c;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .simple-definition {
+            background: #fff8e1;
+            border-left: 4px solid #d4af37;
+            padding: 15px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+        
+        .nav-btn {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #1a3d7c 0%, #2c5aa0 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+        
+        .nav-btn:hover {
+            background: linear-gradient(135deg, #0d2b5a 0%, #1a3d7c 100%);
+            transform: translateY(-2px);
+        }
+        
+        .slide-counter {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            font-size: 1.2rem;
+            color: white;
+            background: rgba(26, 61, 124, 0.9);
+            padding: 12px 20px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+            z-index: 100;
+        }
+        
+        .reference {
+            font-size: 1rem;
+            color: #666;
+            margin-top: 20px;
+            font-style: italic;
+            border-top: 1px solid #ddd;
+            padding-top: 15px;
+        }
+        
+        .analogy {
+            background: #e8f5e9;
+            border: 1px solid #4caf50;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .example-box {
+            background: #f3e5f5;
+            border-left: 4px solid #9c27b0;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .key-concept {
+            background: #ffebee;
+            border: 1px solid #f44336;
+            border-radius: 5px;
+            padding: 10px;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 1.1rem;
+        }
+        
+        .comparison-table th, .comparison-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        
+        .comparison-table th {
+            background-color: #1a3d7c;
+            color: white;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+    <div class="slides-container">
+        <!-- Slide 1 - Capa -->
+        <div class="slide active" id="slide1">
+            <h1 class="slide-title">Ação Direta de Inconstitucionalidade Interventiva</h1>
+            <div class="slide-content">
+                <div class="simple-definition">
+                    <p>📚 <strong>PARA LEIGOS:</strong> É um "instrumento de emergência" da Constituição para proteger 
+                    a federação quando um Estado comete violações graves</p>
+                </div>
+                
+                <h3 class="slide-subtitle">O que vamos aprender:</h3>
+                <ul>
+                    <li>O que é a ADI Interventiva e para que serve</li>
+                    <li>Quando pode ser usada (situações específicas)</li>
+                    <li>Quem pode pedir e quem decide</li>
+                    <li>Exemplos práticos do mundo real</li>
+                    <li>Por que é tão importante para nossa democracia</li>
+                </ul>
+                
+                <div class="analogy">
+                    <strong>💡 Analogia:</strong> Imagine que a ADI Interventiva é como um "botão de emergência" 
+                    que a União pode acionar quando um Estado está agindo contra as regras básicas da Constituição.
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 2 - O que é ADI Interventiva -->
+        <div class="slide" id="slide2">
+            <h1 class="slide-title">O que é a ADI Interventiva?</h1>
+            <div class="slide-content">
+                <div class="explanation-box">
+                    <div class="explanation-title">DEFINIÇÃO SIMPLES:</div>
+                    <p>É uma ação judicial especial que permite à <span class="highlight">União intervir em um Estado</span> 
+                    quando este viola regras fundamentais da Constituição.</p>
+                </div>
+                
+                <h3 class="slide-subtitle">Características principais:</h3>
+                <ul>
+                    <li><span class="highlight">Não é uma ação comum</span> - é um mecanismo de última hora</li>
+                    <li><span class="highlight">Só pode ser usada em casos graves</span> - violações sérias da Constituição</li>
+                    <li><span class="highlight">Tem consequências drásticas</span> - pode resultar na intervenção federal no Estado</li>
+                </ul>
+                
+                <div class="example-box">
+                    <div class="explanation-title">🚨 EXEMPLO PRÁTICO:</div>
+                    <p>Se um Estado aprovar uma lei que <span class="highlight">proíba partidos de oposição</span>, 
+                    isso violaria o "regime democrático". Nesse caso, poderia ser usada a ADI Interventiva.</p>
+                </div>
+                
+                <div class="simple-definition">
+                    <p>📖 <strong>NA PRÁTICA:</strong> É como se a União dissesse: "Estado X, você está quebrando 
+                    as regras básicas do jogo democrático, então vamos ter que intervir para corrigir isso."</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 3 - Quando pode ser usada -->
+        <div class="slide" id="slide3">
+            <h1 class="slide-title">Quando pode ser usada?</h1>
+            <div class="slide-content">
+                <div class="explanation-box">
+                    <div class="explanation-title">SITUAÇÕES ESPECÍFICAS (Princípios Sensíveis):</div>
+                    <p>Só pode ser usada quando um Estado viola os chamados <span class="highlight">"princípios constitucionais sensíveis"</span> 
+                    listados no artigo 34, VII da Constituição.</p>
+                </div>
+                
+                <h3 class="slide-subtitle">Os 5 princípios que protegem a federação:</h3>
+                
+                <table class="comparison-table">
+                    <tr>
+                        <th>Princípio</th>
+                        <th>O que significa</th>
+                        <th>Exemplo de violação</th>
+                    </tr>
+                    <tr>
+                        <td>🏛️ Forma Republicana</td>
+                        <td>Governantes eleitos pelo povo, mandatos temporários</td>
+                        <td>Lei que prorroga mandato do governador</td>
+                    </tr>
+                    <tr>
+                        <td>🗳️ Sistema Representativo</td>
+                        <td>Eleições livres, partidos políticos</td>
+                        <td>Norma que impede oposição de se candidatar</td>
+                    </tr>
+                    <tr>
+                        <td>🇧🇷 Regime Democrático</td>
+                        <td>Pluralidade de ideias, soberania popular</td>
+                        <td>Lei que fecha o Congresso estadual</td>
+                    </tr>
+                    <tr>
+                        <td>👥 Direitos Humanos</td>
+                        <td>Dignidade, liberdade, igualdade</td>
+                        <td>Norma que autoriza tortura ou discriminação</td>
+                    </tr>
+                    <tr>
+                        <td>🏙️ Autonomia Municipal</td>
+                        <td>Municípios têm suas competências</td>
+                        <td>Estado que tira receitas dos municípios</td>
+                    </tr>
+                </table>
+                
+                <div class="key-concept">
+                    ⚠️ <strong>IMPORTANTE:</strong> Não é qualquer violação da Constituição! Só essas 5 situações específicas.
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 4 - Quem pode pedir e quem decide -->
+        <div class="slide" id="slide4">
+            <h1 class="slide-title">Quem pode pedir e quem decide?</h1>
+            <div class="slide-content">
+                <div class="explanation-box">
+                    <div class="explanation-title">DUPLA PROTEÇÃO:</div>
+                    <p>O sistema foi criado com <span class="highlight">dois filtros de segurança</span> para evitar 
+                    que a intervenção seja usada de forma arbitrária.</p>
+                </div>
+                
+                <h3 class="slide-subtitle">Quem pode pedir a intervenção:</h3>
+                <ul>
+                    <li><span class="highlight">Apenas o Procurador-Geral da República (PGR)</span></li>
+                    <li>É o "advogado da sociedade" perante o Supremo Tribunal Federal</li>
+                    <li>Age em nome de todos os cidadãos, não por interesse próprio</li>
+                </ul>
+                
+                <h3 class="slide-subtitle">Quem decide:</h3>
+                <ul>
+                    <li><span class="highlight">Exclusivamente o Supremo Tribunal Federal (STF)</span></li>
+                    <li>Nenhum outro tribunal pode decidir sobre intervenção federal</li>
+                    <li>O relator (quem analisa primeiro) é sempre o Presidente do STF</li>
+                </ul>
+                
+                <div class="analogy">
+                    <strong>🔒 SISTEMA DE SEGURANÇA:</strong> 
+                    <p>Imagine que temos duas chaves para um cofre muito importante. 
+                    O PGR tem uma chave (pode pedir) e o STF tem a outra (pode autorizar). 
+                    Só abrem o cofre se os dois concordarem.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 5 - Como funciona na prática -->
+        <div class="slide" id="slide5">
+            <h1 class="slide-title">Como funciona na prática?</h1>
+            <div class="slide-content">
+                <div class="explanation-box">
+                    <div class="explanation-title">PASSO A PASSO:</div>
+                    <p>O processo segue etapas rigorosas para garantir que não haja abusos.</p>
+                </div>
+                
+                <h3 class="slide-subtitle">As etapas do processo:</h3>
+                <ol>
+                    <li><span class="highlight">Fase administrativa</span> - O PGR tenta resolver sem judicialização</li>
+                    <li><span class="highlight">Petição inicial</span> - Se não resolver, o PGR entra com a ação no STF</li>
+                    <li><span class="highlight">Análise do Presidente</span> - O Presidente do STF vê se o caso é sério</li>
+                    <li><span class="highlight">Tentativa de acordo</span> - STF tenta resolver sem intervenção</li>
+                    <li><span class="highlight">Julgamento</span> - Se nada der certo, os 11 ministros julgam</li>
+                </ol>
+                
+                <div class="example-box">
+                    <div class="explanation-title">🚨 CASO REAL - ADIN 2.040/DF:</div>
+                    <p><strong>Fato:</strong> DF aprovou lei sobre servidores que supostamente violava separação de poderes</p>
+                    <p><strong>Decisão:</strong> STF <span class="highlight">NÃO autorizou</span> a intervenção porque 
+                    entendeu que era uma divergência política normal, não uma violação grave.</p>
+                    <p><strong>Lição:</strong> Mostra que o STF é cauteloso e só intervém em casos realmente graves.</p>
+                </div>
+                
+                <div class="simple-definition">
+                    <p>⚖️ <strong>PRINCÍPIO DA ULTIMA RATIO:</strong> A intervenção é o último recurso, 
+                    só usada quando todas as outras soluções falharam.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 6 - Por que é importante -->
+        <div class="slide" id="slide6">
+            <h1 class="slide-title">Por que a ADI Interventiva é importante?</h1>
+            <div class="slide-content">
+                <div class="explanation-box">
+                    <div class="explanation-title">PROTEÇÃO DA DEMOCRACIA:</div>
+                    <p>A ADI Interventiva é como um <span class="highlight">"sistema de alarme"</span> 
+                    da nossa federação.</p>
+                </div>
+                
+                <h3 class="slide-subtitle">Funções essenciais:</h3>
+                <ul>
+                    <li><span class="highlight">Protege a unidade nacional</span> - Garante que todos os Estados sigam as mesmas regras básicas</li>
+                    <li><span class="highlight">Preserva a democracia</span> - Impede que Estados adotem regimes autoritários</li>
+                    <li><span class="highlight">Assegura direitos fundamentais</span> - Protege os cidadãos contra abusos estaduais</li>
+                    <li><span class="highlight">Mantém o equilíbrio federativo</span> - Harmoniza autonomia estadual com unidade nacional</li>
+                </ul>
+                
+                <div class="analogy">
+                    <strong>🏗️ ANALOGIA DA CONSTRUÇÃO:</strong> 
+                    <p>Pense na federação brasileira como um prédio com 27 andares (26 estados + DF). 
+                    A ADI Interventiva é o <span class="highlight">sistema de incêndio</span> que impede 
+                    que um andar em chamas destrua todo o prédio.</p>
+                </div>
+                
+                <div class="key-concept">
+                    🛡️ <strong>PROTEÇÃO DUPLA:</strong> O sistema protege tanto a União (contra separatismo) 
+                    quanto os Estados (contra intervenções desnecessárias).
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 7 - Resumo e conclusão -->
+        <div class="slide" id="slide7">
+            <h1 class="slide-title">Resumo e Conclusão</h1>
+            <div class="slide-content">
+                <div class="explanation-box">
+                    <div class="explanation-title">PONTOS PRINCIPAIS QUE APRENDEMOS:</div>
+                </div>
+                
+                <h3 class="slide-subtitle">O que é:</h3>
+                <ul>
+                    <li>Instrumento constitucional de proteção da federação</li>
+                    <li>Mecanismo de última hora para casos graves</li>
+                    <li>Só pode ser usada para violações dos 5 princípios sensíveis</li>
+                </ul>
+                
+                <h3 class="slide-subtitle">Como funciona:</h3>
+                <ul>
+                    <li>Só o PGR pode pedir</li>
+                    <li>Só o STF pode decidir</li>
+                    <li>Processo com múltiplas etapas de segurança</li>
+                </ul>
+                
+                <h3 class="slide-subtitle">Por que importa:</h3>
+                <ul>
+                    <li>Protege nossa democracia contra autoritarismos estaduais</li>
+                    <li>Garante que todos sigam as mesmas regras básicas</li>
+                    <li>Equilibra autonomia estadual com unidade nacional</li>
+                </ul>
+                
+                <div class="simple-definition">
+                    <p>🎯 <strong>EM UMA FRASE:</strong> A ADI Interventiva é o "botão de emergência" 
+                    que protege nossa federação quando um Estado ameaça quebrar as regras fundamentais da democracia.</p>
+                </div>
+                
+                <div class="reference">
+                    <p><strong>Baseado em:</strong> CUNHA JÚNIOR, Dirley da. Controle de Constitucionalidade: Teoria e Prática.</p>
+                    <p><strong>Constituição Federal, artigos 34, VII e 36, III</strong></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="navigation">
+        <button class="nav-btn" id="prev-btn">← Anterior</button>
+        <button class="nav-btn" id="next-btn">Próximo →</button>
+    </div>
+    
+    <div class="slide-counter">
+        Slide <span id="current-slide">1</span> de <span id="total-slides">7</span>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const currentSlideEl = document.getElementById('current-slide');
+            const totalSlidesEl = document.getElementById('total-slides');
+            
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+            
+            totalSlidesEl.textContent = totalSlides;
+            
+            function showSlide(index) {
+                slides.forEach(slide => {
+                    slide.classList.remove('active');
+                });
+                
+                slides[index].classList.add('active');
+                currentSlideEl.textContent = index + 1;
+                currentSlide = index;
+                
+                // Scroll para o topo quando mudar de slide
+                window.scrollTo(0, 0);
+            }
+            
+            function nextSlide() {
+                if (currentSlide < totalSlides - 1) {
+                    showSlide(currentSlide + 1);
+                }
+            }
+            
+            function prevSlide() {
+                if (currentSlide > 0) {
+                    showSlide(currentSlide - 1);
+                }
+            }
+            
+            nextBtn.addEventListener('click', nextSlide);
+            prevBtn.addEventListener('click', prevSlide);
+            
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+                    nextSlide();
+                } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+                    prevSlide();
+                }
+            });
+            
+            // Touch gestures for mobile
+            let startX = 0;
+            document.addEventListener('touchstart', function(e) {
+                startX = e.touches[0].clientX;
+            });
+            
+            document.addEventListener('touchend', function(e) {
+                const endX = e.changedTouches[0].clientX;
+                const diffX = startX - endX;
+                
+                if (Math.abs(diffX) > 50) {
+                    if (diffX > 0) {
+                        nextSlide();
+                    } else {
+                        prevSlide();
+                    }
+                }
+            });
+            
+            showSlide(0);
+        });
+    </script>
+</body>
+</html>
